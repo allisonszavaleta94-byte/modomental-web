@@ -1,0 +1,153 @@
+/* Modo Mental: colores y tipografías de la identidad visual */
+@font-face{font-family:"Glacial Indifference";src:url(fonts/glacial-indifference-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/glacial-indifference-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Simonetta;src:url(fonts/simonetta-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+/* INTRO RUST: cuando tengas el archivo web de la fuente, cópialo en /fonts y quita este comentario.
+@font-face{font-family:"Intro Rust";src:url(fonts/intro-rust.woff2) format("woff2");font-weight:900;font-display:swap}
+*/
+:root{
+  color-scheme:light;
+  --azul:#2E4F76; --blanco:#FFFFFF; --menta:#78D7BE; --crema:#F7F4EF; --marron:#815D46; --verde:#A6D5B8;
+  --menta-clara:#D0E7E0; --tinta:#24384f;
+  --titulos:"Intro Rust",Montserrat,"Arial Black",sans-serif;
+  --nombres:Simonetta,Georgia,serif;
+  --texto:"Glacial Indifference","Century Gothic",Verdana,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:18px/1.55 var(--texto);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--marron);outline-offset:3px;border-radius:4px}
+.ancho{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+section{padding-block:clamp(56px,8vw,104px)}
+h1,h2{font-family:var(--titulos);font-weight:900;text-transform:uppercase;color:var(--azul);line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(31px,4.3vw,50px)}
+h2{font-size:clamp(27px,3.6vw,42px);margin-bottom:clamp(24px,3vw,40px)}
+h3{font-family:var(--nombres);font-weight:900;color:var(--azul);font-size:27px;line-height:1.18;text-wrap:balance}
+.guia{font-size:clamp(20px,2vw,24px);line-height:1.42}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.pendiente{display:inline-block;padding:1px 10px;border:2px dashed var(--marron);border-radius:8px;background:var(--crema);color:var(--marron);font-weight:700;font-size:16px}
+
+/* Menú */
+.barra{position:sticky;top:0;z-index:10;background:var(--blanco);box-shadow:0 1px 0 #2e4f7622}
+.barra .ancho{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
+.logo img{width:164px}
+nav{display:flex;gap:clamp(12px,1.7vw,24px)}
+nav a{color:var(--azul);text-decoration:none;font-size:17px;padding:10px 0;border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover,nav a[aria-current]{border-color:var(--menta)}
+nav a[aria-current]{font-weight:700}
+#menu-boton{display:none;min-height:44px;padding:0 18px;border:2px solid var(--azul);border-radius:24px;background:none;color:var(--azul);font:700 17px var(--texto);cursor:pointer}
+
+/* Inicio: la foto va de fondo con un velo claro; sube o baja .86 y .5 para hacerlo más o menos transparente */
+.inicio{display:grid;align-items:center;min-height:min(640px,82vh);background:linear-gradient(90deg,rgb(247 244 239/.86) 35%,rgb(247 244 239/.5)),url(img/consultorio.jpg) 60% 58%/cover}
+.inicio .ancho{width:100%}
+.inicio h1{max-width:15em}
+.frase{margin-top:20px;max-width:22em;font:900 clamp(24px,2.9vw,35px)/1.22 var(--nombres);color:var(--azul);text-wrap:balance}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.boton{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:26px;background:var(--azul);border:2px solid var(--azul);color:var(--blanco);text-decoration:none;font-weight:700;font-size:18px}
+.boton.claro{background:var(--blanco);color:var(--azul)}
+.boton:hover{background:var(--tinta);color:var(--blanco)}
+
+/* Quiénes somos */
+.quienes .dos>div>p+p{margin-top:16px}
+.quienes .guia{color:var(--azul)}
+.proposito{background:var(--crema);border-radius:36px;padding:clamp(24px,3vw,38px)}
+.proposito h3{margin-bottom:12px;color:var(--marron)}
+.principios{margin-top:clamp(40px,5vw,64px)}
+.principios ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.principios li{background:var(--menta-clara);color:var(--azul);font-weight:700;font-size:20px;line-height:1.3;padding:12px 24px;border-radius:28px}
+
+/* Servicios */
+.servicios{background:var(--azul)}
+.servicios h2{color:var(--blanco)}
+.tarjetas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tarjetas article{display:flex;flex-direction:column;background:var(--crema);border-radius:36px;padding:clamp(24px,3vw,38px)}
+.icono{width:68px;height:68px;padding:11px;border-radius:47% 53% 44% 56%/54% 46% 54% 46%;background:var(--menta);fill:none;stroke:var(--azul);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.tarjetas p{margin-top:12px}
+.tarjetas dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:24px}
+dt{font-size:16px;color:var(--marron)}
+dd{font-weight:700;color:var(--azul);line-height:1.3}
+
+/* Equipo */
+.equipo{background:var(--crema)}
+.perfil{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;background:var(--blanco);border-radius:36px;padding:clamp(20px,2.6vw,32px)}
+.perfil+.perfil{margin-top:24px}
+.perfil>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.perfil h3{font-size:34px}
+.cargo{margin-top:4px}
+.perfil h4{color:var(--marron);font-size:17px;margin-top:20px}
+.temas{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.temas li{background:var(--menta-clara);color:var(--azul);border-radius:18px;padding:4px 14px;font-size:17px;line-height:1.4}
+.perfil dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+details{margin-top:20px;border-top:1px solid #2e4f7633}
+summary{min-height:44px;padding:12px 0 6px;cursor:pointer;color:var(--azul);font-weight:700;text-decoration:underline;text-decoration-color:var(--menta);text-decoration-thickness:3px;text-underline-offset:5px}
+details h4{color:var(--azul)}
+details p,details ul{margin-top:6px;max-width:68ch}
+details ul{padding-left:20px}
+details li::marker{color:var(--marron)}
+
+/* Cómo iniciar */
+.iniciar{background:var(--menta);color:#1d3350}
+.iniciar .cabecera{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,5vw,64px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.iniciar h2{margin:0}
+.iniciar ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,34px);counter-reset:paso}
+.iniciar li{counter-increment:paso;position:relative}
+.iniciar li::before{content:counter(paso);position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:47% 53% 44% 56%/54% 46% 54% 46%;background:var(--azul);color:var(--blanco);font:900 26px var(--nombres);margin-bottom:16px}
+.iniciar li:not(:last-child)::after{content:"";position:absolute;top:28px;left:58px;right:calc(-1*clamp(20px,2.6vw,34px));border-top:3px solid var(--azul)}
+.iniciar h3{font-size:25px;margin-bottom:6px}
+
+/* Modalidades */
+.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.opciones article{display:flex;gap:22px;background:var(--menta-clara);border-radius:36px;padding:clamp(24px,3vw,38px)}
+.opciones .icono{flex:none;margin:0}
+.opciones p{margin-top:8px}
+.horario{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:clamp(32px,4vw,48px);padding:22px 30px;border-radius:28px;background:var(--crema);color:var(--azul);font-size:20px}
+
+/* Testimonios (sección oculta en index.html) */
+.testimonios{background:var(--crema)}
+.testimonios blockquote{margin:0 0 24px;max-width:60ch;font-size:22px}
+.testimonios cite{display:block;margin-top:8px;font-size:18px;font-style:normal;color:var(--marron)}
+
+/* Contacto */
+.contacto{background:var(--azul);color:var(--blanco)}
+.contacto .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,88px);align-items:center}
+.contacto h2{color:var(--blanco);margin-bottom:14px}
+.contacto img{width:150px;margin-top:32px}
+.contacto dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:baseline;padding-block:20px;border-top:1px solid #ffffff40}
+.contacto dt{color:var(--menta);font-size:18px}
+.contacto dd{color:var(--blanco);font-size:21px;overflow-wrap:anywhere}
+.contacto .numero{font:900 clamp(29px,3.4vw,42px)/1.1 var(--nombres)}
+.contacto :focus-visible{outline-color:var(--menta)}
+footer{background:#1f3857;color:var(--blanco);font-size:16px}
+footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:18px}
+footer a{padding-block:10px}
+
+@media(max-width:1000px){
+  #menu-boton{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--blanco);padding:8px clamp(18px,4vw,40px) 20px;box-shadow:0 14px 24px #2e4f7626}
+  nav.abierto{display:flex}
+  nav a{font-size:19px;padding:11px 0 8px;align-self:flex-start}
+  .iniciar ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .iniciar li:nth-child(2)::after{display:none}
+  .perfil{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+  .tarjetas dl{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tarjetas dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+}
+@media(max-width:760px){
+  .opciones,.dos,.tarjetas,.iniciar .cabecera,.contacto .ancho{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  body{font-size:17px}
+  .perfil,.perfil dl,.iniciar ol{grid-template-columns:minmax(0,1fr)}
+  .iniciar ol{row-gap:26px}
+  .iniciar li{padding-left:76px;min-height:58px}
+  .iniciar li::before{position:absolute;left:0;top:0;margin:0}
+  .iniciar li:not(:last-child)::after{top:58px;bottom:-26px;left:27px;right:auto;border-top:0;border-left:3px solid var(--azul)}
+  .perfil>img{aspect-ratio:1;object-position:50% 20%}
+  .contacto dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .contacto img{width:110px;margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
